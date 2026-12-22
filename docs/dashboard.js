@@ -184,7 +184,7 @@ function afficherMessage(texte, type) {
 
 initAuth();
 
-// --- 3. GESTION DES THÈMES DES MOIS ---
+// --- 3. GESTION DES THÈMES ET DESCRIPTIONS DES MOIS ---
 
 async function chargerMois() {
   const { data, error } = await db
@@ -205,19 +205,26 @@ async function chargerMois() {
 
   container.innerHTML = data.map(m => `
     <div class="mois-row">
-      <span class="mois-label">${m.nom || MOIS[m.id - 1]}</span>
+      <div class="mois-head">
+        <span class="mois-label">${m.nom || MOIS[m.id - 1]}</span>
+        <button type="button" class="btn primary sm" onclick="sauvegarderTheme(${m.id})">Enregistrer</button>
+      </div>
       <input type="text" id="theme-input-${m.id}" value="${(m.theme || '').replace(/"/g, '&quot;')}" placeholder="Thème du mois...">
-      <button type="button" class="btn primary sm" onclick="sauvegarderTheme(${m.id})">Enregistrer</button>
+      <input type="text" id="desc-input-${m.id}" value="${(m.description || '').replace(/"/g, '&quot;')}" placeholder="Description du mois (optionnel)...">
     </div>
   `).join('');
 }
 
 window.sauvegarderTheme = async function(id) {
   const nouveauTheme = $(`#theme-input-${id}`).value.trim();
+  const nouvelleDescription = $(`#desc-input-${id}`).value.trim();
 
   const { error } = await db
     .from('mois')
-    .update({ theme: nouveauTheme })
+    .update({ 
+      theme: nouveauTheme,
+      description: nouvelleDescription 
+    })
     .eq('id', id);
 
   const box = $('#mois-msg');
@@ -225,7 +232,7 @@ window.sauvegarderTheme = async function(id) {
     box.textContent = 'Erreur : ' + error.message;
     box.className = 'alert error';
   } else {
-    box.textContent = `Thème de ${MOIS[id - 1]} mis à jour !`;
+    box.textContent = `Informations de ${MOIS[id - 1]} mises à jour !`;
     box.className = 'alert success';
   }
   setTimeout(() => box.classList.add('hidden'), 3500);

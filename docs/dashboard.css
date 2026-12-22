@@ -218,22 +218,27 @@ textarea:focus {
 
 .mois-row {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    gap: 8px;
     background: var(--ground);
-    padding: 10px 12px;
+    padding: 12px 14px;
     border-radius: 8px;
 }
 
+.mois-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
 .mois-label {
-    font: 700 14px 'League Spartan', sans-serif;
+    font: 700 16px 'League Spartan', sans-serif;
     text-transform: capitalize;
-    min-width: 85px;
     color: var(--ink);
 }
 
 .mois-row input {
-    flex: 1;
+    width: 100%;
     padding: 7px 10px;
     font-size: 14px;
 }
