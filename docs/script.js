@@ -100,21 +100,29 @@ document.addEventListener('click', e => {
   else if (v) { v.setAttribute('aria-expanded', v.getAttribute('aria-expanded') != 'true'); }
 });
 
-// Récupération des événements depuis Supabase
+// Récupération des événements ET des thèmes des mois depuis Supabase
 async function chargerEvenements() {
-  const { data, error } = await db
-    .from('evenements')
-    .select('*')
-    .order('mois', { ascending: true })
-    .order('jour', { ascending: true });
+  const [resEvents, resMois] = await Promise.all([
+    db.from('evenements').select('*').order('mois', { ascending: true }).order('jour', { ascending: true }),
+    db.from('mois').select('*').order('id', { ascending: true })
+  ]);
 
-  if (error) {
-    console.error('Erreur Supabase :', error.message);
+  if (resEvents.error) {
+    console.error('Erreur Supabase (evenements) :', resEvents.error.message);
     return;
   }
 
-  if (data) {
-    E = data;
+  // Met à jour le tableau THEME si la table 'mois' contient des données
+  if (resMois.data && resMois.data.length) {
+    resMois.data.forEach(m => {
+      if (m.id >= 1 && m.id <= 12 && m.theme !== undefined) {
+        THEME[m.id - 1] = m.theme;
+      }
+    });
+  }
+
+  if (resEvents.data) {
+    E = resEvents.data;
     construireCategories(E);
     render();
   }
