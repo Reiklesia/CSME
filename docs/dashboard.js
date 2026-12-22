@@ -24,6 +24,7 @@ function basculerInterface(session) {
     $('#dashboard-section').classList.remove('hidden');
     $('#user-email').textContent = session.user.email;
     chargerEvenements();
+    chargerMois(); 
   } else {
     $('#login-section').classList.remove('hidden');
     $('#dashboard-section').classList.add('hidden');
