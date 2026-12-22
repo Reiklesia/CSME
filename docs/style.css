@@ -317,6 +317,14 @@ footer {
     text-decoration: underline;
 }
 
+.mdesc {
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 760px;
+  margin: 4px 0 14px;
+}
+
 @media(max-width:700px) {
     .bar .wrap {
         padding: 10px 14px;

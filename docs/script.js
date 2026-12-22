@@ -6,6 +6,7 @@ const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 const THEME = ['Repartir du bon pied', 'Cœur et énergie', 'Sortir de l’hiver', 'Le printemps s’éveille', 'Mois du mouvement', 'Plein air et longues journées', 'Eau et soleil', 'Forme estivale', 'Rentrée active', 'Couleurs d’automne', 'Équilibre et bien-être', 'Fêtes en douceur'];
+const DESC = Array(12).fill(''); // Stocke les descriptions des 12 mois
 
 // Catégories de base + palette de couleurs automatique pour toutes les nouvelles catégories
 const BASE_CAT = {
@@ -60,7 +61,12 @@ function render() {
       return e.mois == i + 1 && active.has(cle);
     });
 
-    return `<section class="m" id="m${i}"><div class="mh"><h2>${m}</h2><div class="th">${THEME[i]}</div><div class="n">${ev.length} activité${ev.length > 1 ? 's' : ''}</div></div>` +
+    // Ajoute le paragraphe de description uniquement s'il est rempli dans Supabase
+    const blocDescription = DESC[i] ? `<p class="mdesc">${DESC[i]}</p>` : '';
+
+    return `<section class="m" id="m${i}">` +
+      `<div class="mh"><h2>${m}</h2><div class="th">${THEME[i]}</div><div class="n">${ev.length} activité${ev.length > 1 ? 's' : ''}</div></div>` +
+      blocDescription +
       (ev.length ? ev.map(e => {
         const d = new Date(Y, i, e.jour);
         const cle = (e.categorie || 'autre').trim();
@@ -112,11 +118,11 @@ async function chargerEvenements() {
     return;
   }
 
-  // Met à jour le tableau THEME si la table 'mois' contient des données
   if (resMois.data && resMois.data.length) {
     resMois.data.forEach(m => {
-      if (m.id >= 1 && m.id <= 12 && m.theme !== undefined) {
-        THEME[m.id - 1] = m.theme;
+      if (m.id >= 1 && m.id <= 12) {
+        if (m.theme !== undefined && m.theme !== null) THEME[m.id - 1] = m.theme;
+        if (m.description !== undefined && m.description !== null) DESC[m.id - 1] = m.description;
       }
     });
   }
