@@ -1,167 +1,262 @@
-.hidden { display: none !important; }
+.hidden {
+    display: none !important;
+}
 
 .back-link {
-  color: #ffd27f;
-  text-decoration: none;
-  font-weight: 600;
-  border-bottom: 1px solid transparent;
+    color: #ffd27f;
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 1px solid transparent;
 }
-.back-link:hover { border-bottom-color: #ffd27f; }
 
-main.wrap { padding: 32px; }
+.back-link:hover {
+    border-bottom-color: #ffd27f;
+}
+
+main.wrap {
+    padding: 32px;
+}
 
 .admin-box {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 24px;
-  margin-bottom: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
 }
 
 .login-box {
-  max-width: 440px;
-  margin: 20px auto;
+    max-width: 440px;
+    margin: 20px auto;
 }
 
 .dash-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-  border-bottom: 3px solid var(--ink);
-  padding-bottom: 16px;
-  margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 3px solid var(--ink);
+    padding-bottom: 16px;
+    margin-bottom: 24px;
 }
 
-.dash-header h2 { font-size: 36px; line-height: 1; }
-.user-badge { font-size: 14px; color: var(--soft); }
+.dash-header h2 {
+    font-size: 36px;
+    line-height: 1;
+}
+
+.user-badge {
+    font-size: 14px;
+    color: var(--soft);
+}
 
 /* Formulaires */
 .form-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 16px;
 }
 
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field.full { grid-column: 1 / -1; }
-.field.full-2 { grid-column: span 2; }
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.field.full-2 {
+    grid-column: span 2;
+}
 
 label {
-  font: 700 13px 'League Spartan', sans-serif;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--ink);
+    font: 700 13px 'League Spartan', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink);
 }
 
-input, select, textarea {
-  font: 400 15px 'Open Sans', sans-serif;
-  padding: 10px 12px;
-  border: 1.5px solid var(--line);
-  border-radius: 8px;
-  background: #fff;
-  color: var(--ink);
+input,
+select,
+textarea {
+    font: 400 15px 'Open Sans', sans-serif;
+    padding: 10px 12px;
+    border: 1.5px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
 }
 
-input:focus, select:focus, textarea:focus {
-  outline: none;
-  border-color: var(--ink);
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--ink);
 }
 
 /* Boutons */
-.actions { flex-direction: row; gap: 12px; margin-top: 8px; }
+.actions {
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 8px;
+}
 
 .btn {
-  font: 700 14px 'Open Sans', sans-serif;
-  padding: 10px 18px;
-  border-radius: 999px;
-  border: 1.5px solid transparent;
-  cursor: pointer;
-  transition: opacity 0.15s;
+    font: 700 14px 'Open Sans', sans-serif;
+    padding: 10px 18px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: opacity 0.15s;
 }
-.btn:hover { opacity: 0.9; }
-.btn.primary { background: var(--ink); color: #fff; }
-.btn.secondary { background: transparent; border-color: var(--ink); color: var(--ink); }
-.btn.danger { background: var(--accent); color: #fff; }
-.btn.sm { padding: 6px 12px; font-size: 13px; }
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn.primary {
+    background: var(--ink);
+    color: #fff;
+}
+
+.btn.secondary {
+    background: transparent;
+    border-color: var(--ink);
+    color: var(--ink);
+}
+
+.btn.danger {
+    background: var(--accent);
+    color: #fff;
+}
+
+.btn.sm {
+    padding: 6px 12px;
+    font-size: 13px;
+}
 
 /* Alertes */
 .alert {
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 14px;
-  margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 12px;
 }
-.alert.error { background: #fde8e8; color: #c53030; border: 1px solid #f8b4b4; }
-.alert.success { background: #def7ec; color: #03543f; border: 1px solid #84e1bc; }
+
+.alert.error {
+    background: #fde8e8;
+    color: #c53030;
+    border: 1px solid #f8b4b4;
+}
+
+.alert.success {
+    background: #def7ec;
+    color: #03543f;
+    border: 1px solid #84e1bc;
+}
 
 /* Liste des événements dans le dashboard */
-.admin-list { margin-top: 16px; }
+.admin-list {
+    margin-top: 16px;
+}
 
 .admin-item {
-  display: grid;
-  grid-template-columns: 110px 1fr auto;
-  gap: 16px;
-  align-items: center;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 110px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
 }
-.admin-item:last-child { border-bottom: 0; }
+
+.admin-item:last-child {
+    border-bottom: 0;
+}
 
 .item-date {
-  font: 700 15px 'League Spartan', sans-serif;
-  color: var(--ink);
-  text-transform: capitalize;
+    font: 700 15px 'League Spartan', sans-serif;
+    color: var(--ink);
+    text-transform: capitalize;
 }
+
 .item-cat {
-  display: inline-block;
-  font-size: 12px;
-  color: var(--soft);
-  background: var(--ground);
-  padding: 2px 8px;
-  border-radius: 999px;
-  margin-top: 4px;
+    display: inline-block;
+    font-size: 12px;
+    color: var(--soft);
+    background: var(--ground);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-top: 4px;
 }
-.item-title { font-weight: 700; font-size: 17px; }
-.item-meta { font-size: 13px; color: var(--soft); }
-.item-actions { display: flex; gap: 8px; }
+
+.item-title {
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.item-meta {
+    font-size: 13px;
+    color: var(--soft);
+}
+
+.item-actions {
+    display: flex;
+    gap: 8px;
+}
 
 /* Grille d'édition des thèmes mensuels */
 .mois-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 16px;
 }
 
 .mois-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--ground);
-  padding: 10px 12px;
-  border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--ground);
+    padding: 10px 12px;
+    border-radius: 8px;
 }
 
 .mois-label {
-  font: 700 14px 'League Spartan', sans-serif;
-  text-transform: capitalize;
-  min-width: 85px;
-  color: var(--ink);
+    font: 700 14px 'League Spartan', sans-serif;
+    text-transform: capitalize;
+    min-width: 85px;
+    color: var(--ink);
 }
 
 .mois-row input {
-  flex: 1;
-  padding: 7px 10px;
-  font-size: 14px;
+    flex: 1;
+    padding: 7px 10px;
+    font-size: 14px;
 }
 
 @media (max-width: 700px) {
-  main.wrap { padding: 16px; }
-  .form-grid { grid-template-columns: 1fr; }
-  .field.full-2 { grid-column: 1; }
-  .admin-item { grid-template-columns: 1fr; gap: 8px; }
-    .mois-grid { grid-template-columns: 1fr; }
+    main.wrap {
+        padding: 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full-2 {
+        grid-column: 1;
+    }
+
+    .admin-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .mois-grid {
+        grid-template-columns: 1fr;
+    }
 }

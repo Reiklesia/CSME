@@ -1,141 +1,146 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Administration — Calendrier CSME</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="dashboard.css">
-  <script src="https://jsdelivr.net"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administration — Calendrier CSME</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://jsdelivr.net"></script>
 </head>
+
 <body>
 
-  <header>
-    <div class="wrap">
-      <div class="kicker">Espace Administration</div>
-      <h1>Gestion du Calendrier CSME</h1>
-      <p><a href="index.html" class="back-link">← Retourner au calendrier public</a></p>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <!-- SECTION 1 : CONNEXION -->
-    <section id="login-section" class="admin-box login-box">
-      <h2>Connexion</h2>
-      <div id="auth-error" class="alert error hidden"></div>
-      <form id="login-form" class="form-grid">
-        <div class="field full">
-          <label for="email">Adresse courriel</label>
-          <input type="email" id="email" placeholder="admin@exemple.com" required>
+    <header>
+        <div class="wrap">
+            <div class="kicker">Espace Administration</div>
+            <h1>Gestion du Calendrier CSME</h1>
+            <p><a href="index.html" class="back-link">← Retourner au calendrier public</a></p>
         </div>
-        <div class="field full">
-          <label for="password">Mot de passe</label>
-          <input type="password" id="password" placeholder="••••••••" required>
-        </div>
-        <div class="field full">
-          <button type="submit" class="btn primary">Se connecter</button>
-        </div>
-      </form>
-    </section>
+    </header>
 
-    <!-- SECTION 2 : DASHBOARD CRUD -->
-    <section id="dashboard-section" class="hidden">
-      <div class="dash-header">
-        <div>
-          <h2>Tableau de bord</h2>
-          <span class="user-badge">Connecté : <strong id="user-email"></strong></span>
-        </div>
-        <button id="logout-btn" class="btn danger">Déconnexion</button>
-      </div>
+    <main class="wrap">
+        <!-- SECTION 1 : CONNEXION -->
+        <section id="login-section" class="admin-box login-box">
+            <h2>Connexion</h2>
+            <div id="auth-error" class="alert error hidden"></div>
+            <form id="login-form" class="form-grid">
+                <div class="field full">
+                    <label for="email">Adresse courriel</label>
+                    <input type="email" id="email" placeholder="admin@exemple.com" required>
+                </div>
+                <div class="field full">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <div class="field full">
+                    <button type="submit" class="btn primary">Se connecter</button>
+                </div>
+            </form>
+        </section>
 
-      <!-- FORMULAIRE AJOUT / MODIFICATION -->
-      <div class="admin-box">
-        <h3 id="form-title">Ajouter une activité</h3>
-        <div id="crud-msg" class="alert hidden"></div>
-        
-        <form id="event-form" class="form-grid">
-          <input type="hidden" id="event-id">
+        <!-- SECTION 2 : DASHBOARD CRUD -->
+        <section id="dashboard-section" class="hidden">
+            <div class="dash-header">
+                <div>
+                    <h2>Tableau de bord</h2>
+                    <span class="user-badge">Connecté : <strong id="user-email"></strong></span>
+                </div>
+                <button id="logout-btn" class="btn danger">Déconnexion</button>
+            </div>
 
-          <div class="field">
-            <label for="mois">Mois</label>
-            <select id="mois" required>
-              <option value="1">1 - Janvier</option>
-              <option value="2">2 - Février</option>
-              <option value="3">3 - Mars</option>
-              <option value="4">4 - Avril</option>
-              <option value="5">5 - Mai</option>
-              <option value="6">6 - Juin</option>
-              <option value="7">7 - Juillet</option>
-              <option value="8">8 - Août</option>
-              <option value="9">9 - Septembre</option>
-              <option value="10">10 - Octobre</option>
-              <option value="11">11 - Novembre</option>
-              <option value="12">12 - Décembre</option>
-            </select>
-          </div>
+            <!-- FORMULAIRE AJOUT / MODIFICATION -->
+            <div class="admin-box">
+                <h3 id="form-title">Ajouter une activité</h3>
+                <div id="crud-msg" class="alert hidden"></div>
 
-          <div class="field">
-            <label for="jour">Jour (1 à 31)</label>
-            <input type="number" id="jour" min="1" max="31" placeholder="Ex: 15" required>
-          </div>
+                <form id="event-form" class="form-grid">
+                    <input type="hidden" id="event-id">
 
-          <div class="field">
-            <label for="categorie">Catégorie</label>
-            <input type="text" id="categorie" list="cat-suggestions" placeholder="course, mind, nutri, eau, force..." required>
-            <datalist id="cat-suggestions">
-              <option value="course">Course et marche</option>
-              <option value="mind">Yoga et esprit</option>
-              <option value="nutri">Nutrition</option>
-              <option value="eau">Natation</option>
-              <option value="force">Entraînement</option>
-            </datalist>
-          </div>
+                    <div class="field">
+                        <label for="mois">Mois</label>
+                        <select id="mois" required>
+                            <option value="1">1 - Janvier</option>
+                            <option value="2">2 - Février</option>
+                            <option value="3">3 - Mars</option>
+                            <option value="4">4 - Avril</option>
+                            <option value="5">5 - Mai</option>
+                            <option value="6">6 - Juin</option>
+                            <option value="7">7 - Juillet</option>
+                            <option value="8">8 - Août</option>
+                            <option value="9">9 - Septembre</option>
+                            <option value="10">10 - Octobre</option>
+                            <option value="11">11 - Novembre</option>
+                            <option value="12">12 - Décembre</option>
+                        </select>
+                    </div>
 
-          <div class="field full">
-            <label for="titre">Titre de l'activité</label>
-            <input type="text" id="titre" placeholder="Ex: Marche de résolution" required>
-          </div>
+                    <div class="field">
+                        <label for="jour">Jour (1 à 31)</label>
+                        <input type="number" id="jour" min="1" max="31" placeholder="Ex: 15" required>
+                    </div>
 
-          <div class="field">
-            <label for="heure">Heure</label>
-            <input type="text" id="heure" placeholder="Ex: 9 h 30 ou Toute la journée">
-          </div>
+                    <div class="field">
+                        <label for="categorie">Catégorie</label>
+                        <input type="text" id="categorie" list="cat-suggestions"
+                            placeholder="course, mind, nutri, eau, force..." required>
+                        <datalist id="cat-suggestions">
+                            <option value="course">Course et marche</option>
+                            <option value="mind">Yoga et esprit</option>
+                            <option value="nutri">Nutrition</option>
+                            <option value="eau">Natation</option>
+                            <option value="force">Entraînement</option>
+                        </datalist>
+                    </div>
 
-          <div class="field full-2">
-            <label for="lieu">Lieu</label>
-            <input type="text" id="lieu" placeholder="Ex: Parc central, départ 5 km">
-          </div>
+                    <div class="field full">
+                        <label for="titre">Titre de l'activité</label>
+                        <input type="text" id="titre" placeholder="Ex: Marche de résolution" required>
+                    </div>
 
-          <div class="field full">
-            <label for="description">Description détaillée</label>
-            <textarea id="description" rows="3" placeholder="Détails de l'événement..."></textarea>
-          </div>
+                    <div class="field">
+                        <label for="heure">Heure</label>
+                        <input type="text" id="heure" placeholder="Ex: 9 h 30 ou Toute la journée">
+                    </div>
 
-          <div class="field full actions">
-            <button type="submit" id="submit-btn" class="btn primary">Ajouter l'activité</button>
-            <button type="button" id="cancel-btn" class="btn secondary hidden">Annuler la modification</button>
-          </div>
-        </form>
-      </div>
+                    <div class="field full-2">
+                        <label for="lieu">Lieu</label>
+                        <input type="text" id="lieu" placeholder="Ex: Parc central, départ 5 km">
+                    </div>
 
-      <!-- GESTION DES THÈMES DES MOIS -->
-      <div class="admin-box">
-        <h3>Thèmes mensuels</h3>
-        <div id="mois-msg" class="alert hidden"></div>
-        <div id="mois-list" class="mois-grid"></div>
-      </div>
+                    <div class="field full">
+                        <label for="description">Description détaillée</label>
+                        <textarea id="description" rows="3" placeholder="Détails de l'événement..."></textarea>
+                    </div>
 
-      <!-- LISTE DES ACTIVITÉS -->
-      <div class="admin-box">
-        <h3>Activités programmées (<span id="count-events">0</span>)</h3>
-        <div id="events-list" class="admin-list"></div>
-      </div>
-    </section>
-  </main>
+                    <div class="field full actions">
+                        <button type="submit" id="submit-btn" class="btn primary">Ajouter l'activité</button>
+                        <button type="button" id="cancel-btn" class="btn secondary hidden">Annuler la
+                            modification</button>
+                    </div>
+                </form>
+            </div>
 
-  <script src="dashboard.js"></script>
+            <!-- GESTION DES THÈMES DES MOIS -->
+            <div class="admin-box">
+                <h3>Thèmes mensuels</h3>
+                <div id="mois-msg" class="alert hidden"></div>
+                <div id="mois-list" class="mois-grid"></div>
+            </div>
+
+            <!-- LISTE DES ACTIVITÉS -->
+            <div class="admin-box">
+                <h3>Activités programmées (<span id="count-events">0</span>)</h3>
+                <div id="events-list" class="admin-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="dashboard.js"></script>
 </body>
+
 </html>
