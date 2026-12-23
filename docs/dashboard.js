@@ -108,6 +108,7 @@ $('#event-form').addEventListener('submit', async (e) => {
     heure: $('#heure').value.trim(),
     lieu: $('#lieu').value.trim(),
     description: $('#description').value.trim()
+    lien: $('#lien').value.trim() || null
   };
 
   let error;
@@ -143,6 +144,7 @@ window.preparerModification = function(id) {
   $('#heure').value = ev.heure || '';
   $('#lieu').value = ev.lieu || '';
   $('#description').value = ev.description || '';
+  $('#lien').value = ev.lien || '';
 
   $('#form-title').textContent = 'Modifier l’activité';
   $('#submit-btn').textContent = 'Enregistrer les modifications';
