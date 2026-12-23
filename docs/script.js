@@ -148,6 +148,8 @@ function sync() {
 }
 
 document.addEventListener("click", (e) => {
+  if (e.target.closest('.ev-link a')) return;
+  
   const c = e.target.closest(".chip"),
     t = e.target.closest(".tile"),
     v = e.target.closest(".ev");
@@ -175,6 +177,8 @@ document.addEventListener("click", (e) => {
   } else if (v) {
     v.setAttribute("aria-expanded", v.getAttribute("aria-expanded") != "true");
   }
+
+  
 });
 
 // Récupération des événements ET des thèmes des mois depuis Supabase
