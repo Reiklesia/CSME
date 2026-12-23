@@ -107,7 +107,7 @@ $('#event-form').addEventListener('submit', async (e) => {
     titre: $('#titre').value.trim(),
     heure: $('#heure').value.trim(),
     lieu: $('#lieu').value.trim(),
-    description: $('#description').value.trim()
+    description: $('#description').value.trim(),
     lien: $('#lien').value.trim() || null
   };
 
